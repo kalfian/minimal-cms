@@ -1,0 +1,472 @@
+/* =========================================================================
+   Editorial Workbench — WYSIWYG prose
+   ==========================================================================
+   Visual treatment for the Tiptap contenteditable inside the post editor.
+   Lives editor-side only — production rendering uses parent style.css.
+   ========================================================================= */
+
+.wysiwyg-prose {
+  color: #d4d4d8;
+  font-family: 'Source Serif 4', 'Source Serif Pro', Georgia, ui-serif, serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.72;
+  letter-spacing: -0.003em;
+  font-feature-settings: 'liga' on, 'kern' on, 'onum' on, 'ss01' on;
+  max-width: 70ch;
+  margin: 0 auto;
+  padding: 1.5rem 0 5rem;
+}
+
+.wysiwyg-prose .ProseMirror {
+  min-height: 280px;
+  outline: none;
+}
+
+.wysiwyg-prose > *:first-child { margin-top: 0; }
+.wysiwyg-prose > *:last-child { margin-bottom: 0; }
+
+/* -------------------------------------------------------------------------
+   Headings
+   ------------------------------------------------------------------------- */
+.wysiwyg-prose h1,
+.wysiwyg-prose h2,
+.wysiwyg-prose h3,
+.wysiwyg-prose h4,
+.wysiwyg-prose h5,
+.wysiwyg-prose h6 {
+  font-family: 'Source Serif 4', 'Source Serif Pro', Georgia, ui-serif, serif;
+  color: #f4f4f5;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.wysiwyg-prose h1 {
+  font-size: 2.55rem;
+  font-weight: 600;
+  margin: 0.4em 0 0.55em;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.wysiwyg-prose h2 {
+  font-size: 1.9rem;
+  margin: 2em 0 0.55em;
+  letter-spacing: -0.024em;
+  position: relative;
+  padding-bottom: 0.4em;
+}
+
+.wysiwyg-prose h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2.75rem;
+  height: 2px;
+  background: linear-gradient(90deg, #d4a574 0%, rgba(212, 165, 116, 0) 100%);
+  border-radius: 2px;
+}
+
+.wysiwyg-prose h3 {
+  font-size: 1.4rem;
+  margin: 1.7em 0 0.45em;
+  letter-spacing: -0.018em;
+}
+
+.wysiwyg-prose h4 {
+  font-size: 1.15rem;
+  margin: 1.45em 0 0.35em;
+  letter-spacing: -0.012em;
+  color: #e4e4e7;
+}
+
+.wysiwyg-prose h5,
+.wysiwyg-prose h6 {
+  font-family: 'Geist', ui-sans-serif, sans-serif;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  color: #d4a574;
+  margin: 1.4em 0 0.3em;
+}
+
+/* Heading anchor link affordance (Tiptap doesn't add this, but future-proof) */
+.wysiwyg-prose h2 + p,
+.wysiwyg-prose h3 + p,
+.wysiwyg-prose h4 + p {
+  margin-top: 0.2em;
+}
+
+/* -------------------------------------------------------------------------
+   Body text
+   ------------------------------------------------------------------------- */
+.wysiwyg-prose p {
+  margin: 0 0 1.1em;
+}
+
+.wysiwyg-prose strong,
+.wysiwyg-prose b {
+  color: #f4f4f5;
+  font-weight: 600;
+}
+
+.wysiwyg-prose em,
+.wysiwyg-prose i {
+  font-style: italic;
+  color: #e4e4e7;
+}
+
+.wysiwyg-prose s,
+.wysiwyg-prose del {
+  color: #71717a;
+  text-decoration-color: rgba(212, 165, 116, 0.5);
+}
+
+.wysiwyg-prose mark {
+  background: rgba(212, 165, 116, 0.22);
+  color: #f4d6ad;
+  padding: 0.05em 0.25em;
+  border-radius: 2px;
+}
+
+/* -------------------------------------------------------------------------
+   Links
+   ------------------------------------------------------------------------- */
+.wysiwyg-prose a,
+.wysiwyg-prose .wysiwyg-link {
+  color: #e7c89b;
+  text-decoration: underline;
+  text-decoration-color: rgba(231, 200, 155, 0.38);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+.wysiwyg-prose a:hover {
+  color: #f4d6ad;
+  text-decoration-color: rgba(244, 214, 173, 0.85);
+}
+
+/* -------------------------------------------------------------------------
+   Lists
+   ------------------------------------------------------------------------- */
+.wysiwyg-prose ul,
+.wysiwyg-prose ol {
+  margin: 0 0 1.15em;
+  padding-left: 1.8em;
+}
+
+.wysiwyg-prose ul {
+  list-style: none;
+  padding-left: 1.4em;
+}
+.wysiwyg-prose ul > li {
+  position: relative;
+  padding-left: 0.6em;
+}
+.wysiwyg-prose ul > li::before {
+  content: '';
+  position: absolute;
+  left: -0.85em;
+  top: 0.78em;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #d4a574;
+  box-shadow: 0 0 0 2px rgba(212, 165, 116, 0.16);
+}
+
+.wysiwyg-prose ol {
+  list-style: decimal;
+  padding-left: 2.2em;
+}
+.wysiwyg-prose ol > li {
+  padding-left: 0.4em;
+}
+.wysiwyg-prose ol > li::marker {
+  color: #d4a574;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.82em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.wysiwyg-prose li {
+  margin: 0.4em 0;
+  line-height: 1.65;
+}
+.wysiwyg-prose li > p {
+  margin: 0;
+}
+.wysiwyg-prose li > ul,
+.wysiwyg-prose li > ol {
+  margin-top: 0.35em;
+  margin-bottom: 0.35em;
+}
+
+.wysiwyg-prose li::marker {
+  font-feature-settings: 'tnum' on;
+}
+
+/* -------------------------------------------------------------------------
+   Blockquote
+   ------------------------------------------------------------------------- */
+.wysiwyg-prose blockquote {
+  margin: 1.7em 0;
+  padding: 0.5em 1.4em;
+  border-left: 3px solid #d4a574;
+  background: linear-gradient(90deg, rgba(212, 165, 116, 0.06) 0%, rgba(212, 165, 116, 0) 60%);
+  font-style: italic;
+  font-size: 1.05em;
+  line-height: 1.66;
+  color: #d4d4d8;
+  position: relative;
+  border-radius: 0 6px 6px 0;
+}
+.wysiwyg-prose blockquote p { margin: 0.45em 0; }
+.wysiwyg-prose blockquote p:first-child { margin-top: 0; }
+.wysiwyg-prose blockquote p:last-child { margin-bottom: 0; }
+.wysiwyg-prose blockquote::before {
+  content: '\201C';
+  position: absolute;
+  top: -0.1em;
+  left: 0.4em;
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 2.4em;
+  line-height: 1;
+  color: rgba(212, 165, 116, 0.3);
+  pointer-events: none;
+  font-style: normal;
+}
+
+/* -------------------------------------------------------------------------
+   Horizontal rule — magazine-style fade
+   ------------------------------------------------------------------------- */
+.wysiwyg-prose hr {
+  border: none;
+  height: 1px;
+  margin: 2.8em auto;
+  max-width: 80%;
+  background: linear-gradient(90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.14) 26%,
+    rgba(212, 165, 116, 0.55) 50%,
+    rgba(255, 255, 255, 0.14) 74%,
+    rgba(255, 255, 255, 0) 100%);
+  position: relative;
+}
+.wysiwyg-prose hr::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #d4a574;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 4px #0a0a0c, 0 0 0 5px rgba(212, 165, 116, 0.25);
+}
+
+/* -------------------------------------------------------------------------
+   Inline code
+   ------------------------------------------------------------------------- */
+.wysiwyg-prose code:not(pre code) {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.82em;
+  padding: 0.15em 0.45em;
+  background: rgba(212, 165, 116, 0.09);
+  color: #e7c89b;
+  border: 1px solid rgba(212, 165, 116, 0.18);
+  border-radius: 4px;
+  font-feature-settings: 'liga' off;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------------------
+   Code block
+   ------------------------------------------------------------------------- */
+.wysiwyg-prose .wysiwyg-codeblock,
+.wysiwyg-prose pre {
+  position: relative;
+  margin: 1.7em 0;
+  padding: 1.1rem 1.25rem;
+  background: linear-gradient(180deg, #0a0a0c 0%, #0d0d10 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: #d4d4d8;
+  overflow-x: auto;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.03),
+    0 12px 28px -18px rgba(0, 0, 0, 0.7);
+}
+
+.wysiwyg-prose pre::before,
+.wysiwyg-prose .wysiwyg-codeblock::before {
+  content: '';
+  position: absolute;
+  top: 0.85em;
+  right: 1em;
+  width: 0;
+  height: 0;
+}
+
+/* Language badge when data-language is set */
+.wysiwyg-prose pre[data-language]::before,
+.wysiwyg-prose .wysiwyg-codeblock[data-language]::before {
+  content: attr(data-language);
+  width: auto;
+  height: auto;
+  font-family: 'Geist', ui-sans-serif, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #d4a574;
+  padding: 0.22em 0.55em;
+  background: rgba(212, 165, 116, 0.08);
+  border: 1px solid rgba(212, 165, 116, 0.22);
+  border-radius: 4px;
+  line-height: 1;
+}
+
+.wysiwyg-prose pre code,
+.wysiwyg-prose .wysiwyg-codeblock code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+  white-space: pre;
+  font-feature-settings: 'liga' off;
+}
+
+/* -------------------------------------------------------------------------
+   Images
+   ------------------------------------------------------------------------- */
+.wysiwyg-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 1.8em auto;
+  display: block;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 20px 50px -20px rgba(0, 0, 0, 0.65);
+}
+
+.wysiwyg-prose img.ProseMirror-selectednode {
+  outline: 2px solid #d4a574;
+  outline-offset: 4px;
+}
+
+/* -------------------------------------------------------------------------
+   Tables (defensive — markdoc supports them; Tiptap StarterKit doesn't)
+   ------------------------------------------------------------------------- */
+.wysiwyg-prose table {
+  width: 100%;
+  margin: 1.6em 0;
+  border-collapse: collapse;
+  font-size: 0.92em;
+  font-family: 'Geist', ui-sans-serif, sans-serif;
+}
+.wysiwyg-prose th,
+.wysiwyg-prose td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 0.55em 0.8em;
+  text-align: left;
+}
+.wysiwyg-prose th {
+  font-weight: 600;
+  color: #d4a574;
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-bottom: 1px solid rgba(212, 165, 116, 0.3);
+}
+
+/* -------------------------------------------------------------------------
+   Unknown markdoc block — refined "needs source mode" callout
+   ------------------------------------------------------------------------- */
+.wysiwyg-prose .wysiwyg-unknown-block {
+  position: relative;
+  margin: 1.7em 0;
+  padding: 1.05rem 1.15rem 1.05rem 1.4rem;
+  background:
+    linear-gradient(90deg, rgba(245, 158, 11, 0.07) 0%, rgba(245, 158, 11, 0.02) 100%),
+    #0d0d10;
+  border: 1px solid rgba(245, 158, 11, 0.20);
+  border-left: 3px solid rgba(245, 158, 11, 0.65);
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: #f3d488;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.wysiwyg-prose .wysiwyg-unknown-block::before {
+  content: '◇ Markdoc · edit in Source mode';
+  position: absolute;
+  top: -0.7em;
+  left: 1rem;
+  font-family: 'Geist', ui-sans-serif, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  padding: 0.28em 0.6em;
+  background: #0a0a0c;
+  color: #f5a524;
+  border: 1px solid rgba(245, 158, 11, 0.38);
+  border-radius: 4px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.wysiwyg-prose .wysiwyg-unknown-block.ProseMirror-selectednode {
+  outline: 2px solid rgba(245, 158, 11, 0.6);
+  outline-offset: 2px;
+}
+
+/* -------------------------------------------------------------------------
+   Placeholder (empty editor first paragraph)
+   ------------------------------------------------------------------------- */
+.wysiwyg-prose p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: #52525b;
+  pointer-events: none;
+  font-style: italic;
+}
+
+/* -------------------------------------------------------------------------
+   Selection within prose
+   ------------------------------------------------------------------------- */
+.wysiwyg-prose ::selection {
+  background: rgba(212, 165, 116, 0.28);
+  color: #f4f4f5;
+}
+
+/* -------------------------------------------------------------------------
+   Caret
+   ------------------------------------------------------------------------- */
+.wysiwyg-prose .ProseMirror {
+  caret-color: #d4a574;
+}
+
+/* =========================================================================
+   Markdoc preview pane (server-rendered HTML, .wysiwyg-prose container).
+   The same prose styles apply; preview-only refinements below.
+   ========================================================================= */
+.wysiwyg-prose.wysiwyg-preview {
+  user-select: text;
+}
